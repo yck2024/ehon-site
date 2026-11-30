@@ -55,6 +55,8 @@ p { margin: 0; }
 
 /* ---------- header ---------- */
 .site-head { padding: 18px 0 0; }
+.site-head .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+.lang-link { font-size: 14px; color: var(--ink-soft); }
 .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; color: var(--navy); font-size: 18px; }
 .brand img { width: 36px; height: 36px; border-radius: 9px; flex: none; }
 
@@ -85,11 +87,10 @@ p { margin: 0; }
   min-width: 156px; min-height: 56px; padding: 8px 20px;
   border: 1.5px solid #b9ad97; border-radius: 16px;
   background: rgba(255, 253, 248, 0.8); color: var(--ink-soft);
-  font: inherit; line-height: 1.35; text-align: left;
+  font: inherit; line-height: 1.35; text-align: left; text-decoration: none;
 }
-.store:disabled { border-style: dashed; cursor: not-allowed; }
+.store:hover { border-color: var(--navy); }
 .store b { font-size: 16px; color: var(--ink); }
-.store span { font-size: 13px; }
 .platform { margin-top: 14px; font-size: 15px; color: var(--ink-soft); }
 
 /* ---------- phone frame ---------- */
@@ -178,6 +179,7 @@ section.block.tint { background: var(--paper-2); }
       <img src="/img/app-icon.webp" width="36" height="36" alt="">
       えいごで むかしばなし えほん
     </span>
+    <a class="lang-link" href="/zh-hant/" hreflang="zh-Hant-TW" lang="zh-Hant-TW">繁體中文</a>
   </div>
 </header>
 
@@ -190,9 +192,9 @@ section.block.tint { background: var(--paper-2); }
         <h1>知っている昔ばなしで、<span class="accent">英語を聞く。</span></h1>
         <p class="lead">桃太郎、かぐや姫、浦島太郎。お子さまがもう知っているお話を、日本語と英語で楽しめます。</p>
         <div class="stores">
-          <button class="store" type="button" disabled><b>App Store</b><span>審査中</span></button>
+          <a class="store" href="https://apps.apple.com/jp/app/id6837913472"><b>App Store</b></a>
         </div>
-        <p class="platform">iPhone・iPad向け。ただいまApp Storeで審査中です。<br>Android版は未公開です。</p>
+        <p class="platform">iPhone・iPad向け。App Storeで配信中です。<br>Android版は未公開です。</p>
       </div>
       <div class="phone">
         <img src="/img/shelf.webp" width="750" height="1626" alt="アプリの本だな画面。桃太郎は無料で、ほかの昔ばなしにはロックがかかっています" fetchpriority="high">

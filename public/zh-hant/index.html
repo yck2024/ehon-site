@@ -1,0 +1,286 @@
+<!doctype html>
+<!-- See “Editing the wording” in README.md. -->
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>日本故事繪本｜用中文聽日本故事，再聽英文或日文。</title>
+<meta name="description" content="桃太郎、輝夜姬、浦島太郎。每一句先用中文唸，再用英文或日文唸一次，中文附注音。">
+<link rel="canonical" href="https://ehon.kengblog.com/zh-hant/">
+<meta name="theme-color" content="#fbf6ec">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="日本故事繪本">
+<meta property="og:title" content="日本故事繪本｜用中文聽日本故事，再聽英文或日文。">
+<meta property="og:description" content="桃太郎、輝夜姬、浦島太郎。每一句先用中文唸，再用英文或日文唸一次，中文附注音。">
+<meta property="og:url" content="https://ehon.kengblog.com/zh-hant/">
+<meta name="twitter:card" content="summary">
+<style>
+:root {
+  --paper: #fbf6ec;
+  --paper-2: #f4ecdc;
+  --card: #fffdf8;
+  --line: #e8dcc4;
+  --ink: #2b2a33;
+  --ink-soft: #5d5a66;
+  --navy: #26386a;
+  --red: #c9472f;
+  --green: #3e7a4d;
+  --radius: 22px;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.85;
+  letter-spacing: 0.02em;
+  line-break: strict;
+}
+img { max-width: 100%; height: auto; }
+h1, h2, h3 { line-height: 1.45; margin: 0; font-weight: 700; }
+p { margin: 0; }
+.wrap { width: 100%; max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+
+/* ---------- header ---------- */
+.site-head { padding: 18px 0 0; }
+.site-head .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+.lang-link { font-size: 14px; color: var(--ink-soft); }
+.brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; color: var(--navy); font-size: 18px; }
+.brand img { width: 36px; height: 36px; border-radius: 9px; flex: none; }
+
+/* ---------- hero ---------- */
+.hero { position: relative; overflow: hidden; padding: 28px 0 56px; }
+.hero::before {
+  /* seigaiha (青海波) wave pattern, fading out toward the top */
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background-color: var(--paper-2);
+  background-image:
+    radial-gradient(circle at 100% 150%, var(--paper-2) 24%, var(--paper) 24%, var(--paper) 28%, var(--paper-2) 28%, var(--paper-2) 36%, var(--paper) 36%, var(--paper) 40%, transparent 40%, transparent),
+    radial-gradient(circle at 0 150%, var(--paper-2) 24%, var(--paper) 24%, var(--paper) 28%, var(--paper-2) 28%, var(--paper-2) 36%, var(--paper) 36%, var(--paper) 40%, transparent 40%, transparent),
+    radial-gradient(circle at 50% 100%, var(--paper) 10%, var(--paper-2) 10%, var(--paper-2) 23%, var(--paper) 23%, var(--paper) 30%, var(--paper-2) 30%, var(--paper-2) 43%, var(--paper) 43%, var(--paper) 50%, var(--paper-2) 50%, var(--paper-2) 63%, var(--paper) 63%, var(--paper) 71%, transparent 71%, transparent),
+    radial-gradient(circle at 100% 50%, var(--paper) 5%, var(--paper-2) 5%, var(--paper-2) 15%, var(--paper) 15%, var(--paper) 20%, var(--paper-2) 20%, var(--paper-2) 29%, var(--paper) 29%, var(--paper) 34%, var(--paper-2) 34%, var(--paper-2) 44%, var(--paper) 44%, var(--paper) 49%, transparent 49%, transparent),
+    radial-gradient(circle at 0 50%, var(--paper) 5%, var(--paper-2) 5%, var(--paper-2) 15%, var(--paper) 15%, var(--paper) 20%, var(--paper-2) 20%, var(--paper-2) 29%, var(--paper) 29%, var(--paper) 34%, var(--paper-2) 34%, var(--paper-2) 44%, var(--paper) 44%, var(--paper) 49%, transparent 49%, transparent);
+  background-size: 64px 32px;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 70%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 70%);
+}
+.hero-grid { display: grid; gap: 36px; align-items: center; }
+.hero h1 { font-size: clamp(28px, 7.4vw, 46px); color: var(--navy); letter-spacing: 0.04em; }
+.hero h1 .accent { color: var(--red); }
+.hero h1 .phrase { display: inline-block; }
+.lead { margin-top: 18px; font-size: 18px; color: var(--ink-soft); max-width: 30em; }
+
+.stores { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.store {
+  display: inline-flex; flex-direction: column; align-items: flex-start; justify-content: center;
+  min-width: 156px; min-height: 56px; padding: 8px 20px;
+  border: 1.5px solid #b9ad97; border-radius: 16px;
+  background: rgba(255, 253, 248, 0.8); color: var(--ink-soft);
+  font: inherit; line-height: 1.35; text-align: left; text-decoration: none;
+}
+.store:hover { border-color: var(--navy); }
+.store b { font-size: 16px; color: var(--ink); }
+.platform { margin-top: 14px; font-size: 15px; color: var(--ink-soft); }
+
+/* ---------- phone frame ---------- */
+.phone {
+  width: min(250px, 66vw); margin: 0 auto;
+  padding: 9px; border-radius: 44px;
+  background: #22263a;
+  box-shadow: 0 2px 0 #3a3f58 inset, 0 24px 48px -18px rgba(38, 56, 106, 0.45), 0 6px 14px rgba(43, 42, 51, 0.12);
+}
+.phone img { display: block; width: 100%; height: auto; border-radius: 35px; background: var(--paper-2); }
+.hero .phone { transform: rotate(2deg); }
+
+/* ---------- sections ---------- */
+section.block { padding: 64px 0; }
+section.block.tint { background: var(--paper-2); }
+.block h2 { font-size: clamp(24px, 6vw, 32px); color: var(--navy); margin-bottom: 28px; }
+.split { display: grid; gap: 40px; align-items: center; }
+
+/* how-to steps */
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; counter-reset: step; }
+.steps li {
+  counter-increment: step; position: relative;
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 20px 20px 20px 72px;
+}
+.steps li::before {
+  content: counter(step);
+  position: absolute; left: 20px; top: 20px;
+  width: 42px; height: 42px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--red); color: #fff; font-weight: 700; font-size: 20px; line-height: 1;
+}
+.steps li:nth-child(2)::before { background: var(--navy); }
+.steps li:nth-child(3)::before { background: var(--green); }
+.steps h3 { font-size: 20px; color: var(--ink); margin-bottom: 4px; }
+.steps p { color: var(--ink-soft); }
+
+/* reasons */
+.reasons { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+.reasons li { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 22px 22px 24px; border-top: 5px solid var(--red); }
+.reasons li:nth-child(2) { border-top-color: var(--navy); }
+.reasons li:nth-child(3) { border-top-color: var(--green); }
+.reasons li:nth-child(4) { border-top-color: #d49a2a; }
+.reasons strong { display: block; font-size: 19px; color: var(--ink); margin-bottom: 6px; }
+.reasons span { color: var(--ink-soft); }
+
+/* pricing */
+.price-text { font-size: 19px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+.price-text strong { color: var(--red); }
+
+/* faq */
+.faq { display: grid; gap: 12px; margin: 0; }
+.faq > div { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px; }
+.faq dt, .faq dd { position: relative; padding-left: 34px; margin: 0; }
+.faq dt { font-weight: 700; }
+.faq dd { color: var(--ink-soft); margin-top: 6px; }
+.faq dt::before, .faq dd::before { position: absolute; left: 0; top: 0; font-weight: 700; }
+.faq dt::before { content: "Q"; color: var(--navy); }
+.faq dd::before { content: "A"; color: var(--red); }
+
+/* ---------- footer ---------- */
+.site-foot { border-top: 1px solid var(--line); background: var(--paper-2); padding: 28px 0 36px; font-size: 15px; color: var(--ink-soft); }
+.site-foot ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.site-foot a { color: var(--ink); }
+
+:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
+
+@media (min-width: 760px) {
+  body { font-size: 18px; }
+  .hero { padding: 40px 0 80px; }
+  .hero-grid { grid-template-columns: 1.15fr 0.85fr; gap: 48px; }
+  .phone { width: 260px; }
+  section.block { padding: 88px 0; }
+  .split { grid-template-columns: 1.2fr 0.8fr; gap: 56px; }
+  .split.flip { grid-template-columns: 0.8fr 1.2fr; }
+  .split.flip > .phone { order: -1; }
+  .reasons { grid-template-columns: 1fr 1fr; gap: 20px; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <span class="brand">
+      <img src="/img/app-icon.webp" width="36" height="36" alt="">
+      日本故事繪本
+    </span>
+    <a class="lang-link" href="/" hreflang="ja" lang="ja">日本語</a>
+  </div>
+</header>
+
+<main>
+
+  <!-- ===== Top ===== -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1><span class="phrase">用中文聽日本故事，</span><span class="phrase accent">再聽英文或日文。</span></h1>
+        <p class="lead">桃太郎、輝夜姬、浦島太郎。每一句先用中文唸，再用英文或日文唸一次，中文附注音。</p>
+        <div class="stores">
+          <a class="store" href="https://apps.apple.com/tw/app/id6839874512"><b>App Store</b></a>
+        </div>
+        <p class="platform">適用 iPhone 和 iPad，已在台灣的 App Store 上架。<br>Android 版尚未推出。</p>
+      </div>
+      <div class="phone">
+        <img src="/img/zh-hant/shelf.webp" width="750" height="1630" alt="App 的書架畫面。《桃太郎》免費，其他繪本標示「未解鎖」" fetchpriority="high">
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 使用方式 ===== -->
+  <section class="block tint" id="howto" aria-labelledby="howto-title">
+    <div class="wrap split">
+      <div>
+        <h2 id="howto-title">使用方式</h2>
+        <ol class="steps" role="list">
+          <li>
+            <h3>選一本繪本</h3>
+            <p>在書架上，打開免費的《桃太郎》。其他繪本，只要購買一次就全部打開（<a href="#price">價格</a>）。</p>
+          </li>
+          <li>
+            <h3>邊聽邊一起看</h3>
+            <p>按 ▶ 開始唸，也可以點句子聽那一句。每一句先唸中文，再唸英文或日文。第二語言可以在設定裡選，也可以只聽中文。</p>
+          </li>
+          <li>
+            <h3>用家人的聲音唸</h3>
+            <p>在「大人的房間」裡，可以用爸爸、媽媽或家人的聲音錄繪本（最多 5 個人）。睡前，就聽熟悉的聲音。</p>
+          </li>
+        </ol>
+      </div>
+      <div class="phone">
+        <img src="/img/zh-hant/book-page.webp" width="750" height="1630" alt="看《桃太郎》的畫面。圖的下面是附注音的中文和英文句子，最下面有播放鍵等按鈕" loading="lazy" decoding="async">
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 親子一起看的重點 ===== -->
+  <section class="block" id="why" aria-labelledby="why-title">
+    <div class="wrap">
+      <h2 id="why-title">親子一起看的重點</h2>
+      <ul class="reasons" role="list">
+        <li><strong>中文附注音，再聽英文或日文。</strong><span>注音可以顯示或隱藏。</span></li>
+        <li><strong>沒有廣告。</strong><span>故事看到一半，不會跳出廣告。</span></li>
+        <li><strong>沒有網路也能看。</strong><span>聲音都已經放在 App 裡，坐車、回老家都能看。</span></li>
+        <li><strong>只要購買一次。</strong><span>沒有月費。</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== 價格 ===== -->
+  <section class="block tint" id="price" aria-labelledby="price-title">
+    <div class="wrap split flip">
+      <div>
+        <h2 id="price-title">價格</h2>
+        <p class="price-text"><strong>第一本《桃太郎》免費。</strong>共 8 本，其餘 7 本只要購買一次（<strong>NT$150</strong>）就全部打開。</p>
+      </div>
+      <div class="phone">
+        <img src="/img/zh-hant/unlock-screen.webp" width="750" height="1630" alt="「給大人看」畫面。選的繪本的圖、「用 NT$150 解鎖全部繪本」按鈕，以及「恢復購買」和「使用優惠代碼」按鈕" loading="lazy" decoding="async">
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 常見問題 ===== -->
+  <section class="block" id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <h2 id="faq-title">常見問題</h2>
+      <dl class="faq">
+        <div>
+          <dt>幾歲可以用？</dt>
+          <dd>適合親子一起閱讀。請配合孩子的狀況，一起享受故事。</dd>
+        </div>
+        <div>
+          <dt>爸媽不太會英文或日文，也能用嗎？</dt>
+          <dd>可以。App 會用中文和英文或日文唸給你聽。</dd>
+        </div>
+        <div>
+          <dt>換手機之後怎麼辦？</dt>
+          <dd>用購買時的 Apple 帳號登入 App Store，在書架上點一本標示「未解鎖」的繪本，再按解鎖畫面的「恢復購買」，就能再看已購買的 7 本。錄音和閱讀紀錄只存在原本的裝置裡，不會轉移到新的裝置。</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <ul role="list">
+      <li><a href="/zh-hant/privacy">隱私權政策</a></li>
+      <li><a href="/zh-hant/support">客服與支援</a></li>
+    </ul>
+  </div>
+</footer>
+
+</body>
+</html>
