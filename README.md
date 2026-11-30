@@ -83,9 +83,9 @@ npx wrangler@4 dev
 ```
 
 Then open <http://localhost:8787/>. A basic static file server pointed at
-`public/` can preview the landing page, but the privacy and support pages
-and the `zh-hant/` pages require Wrangler or another server that serves
-`.html` files at extensionless URLs.
+`public/` can preview both landing pages, but the privacy and support
+pages require Wrangler or another server that serves `.html` files at
+extensionless URLs.
 
 ## Publish
 
