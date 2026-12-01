@@ -72,7 +72,7 @@ The button is Apple's unmodified "Download on the App Store" badge
 `public/img/app-store-badge-ja.svg` and
 `public/img/zh-hant/app-store-badge-zh-tw.svg` (the Traditional Chinese page
 uses the second one with the alt text 在 App Store 下載). Download replacements
-from <https://tools.applemarketingtools.com/> and do not edit the artwork.
+from <https://toolbox.marketingtools.apple.com/app-store/> and do not edit the artwork.
 
 Add a Google Play link, and update the availability note below the
 button, only once the Android app is listed.
