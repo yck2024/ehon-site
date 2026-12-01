@@ -64,8 +64,15 @@ Traditional Chinese ones also link back to their landing page.
 Both landing pages link to their app's live App Store listing:
 
 ```html
-<a class="store" href="APP_STORE_URL"><b>App Store</b></a>
+<a class="store" href="APP_STORE_URL"><img src="/img/app-store-badge-ja.svg" alt="App Storeからダウンロード" width="131" height="48"></a>
 ```
+
+The button is Apple's unmodified "Download on the App Store" badge
+(black, 48px tall with 12px clear space), stored locally as
+`public/img/app-store-badge-ja.svg` and
+`public/img/zh-hant/app-store-badge-zh-tw.svg` (the Traditional Chinese page
+uses the second one with the alt text 在 App Store 下載). Download replacements
+from <https://tools.applemarketingtools.com/> and do not edit the artwork.
 
 Add a Google Play link, and update the availability note below the
 button, only once the Android app is listed.

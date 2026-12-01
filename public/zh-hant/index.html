@@ -77,16 +77,10 @@ p { margin: 0; }
 .hero h1 .phrase { display: inline-block; }
 .lead { margin-top: 18px; font-size: 18px; color: var(--ink-soft); max-width: 30em; }
 
-.stores { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-.store {
-  display: inline-flex; flex-direction: column; align-items: flex-start; justify-content: center;
-  min-width: 156px; min-height: 56px; padding: 8px 20px;
-  border: 1.5px solid #b9ad97; border-radius: 16px;
-  background: rgba(255, 253, 248, 0.8); color: var(--ink-soft);
-  font: inherit; line-height: 1.35; text-align: left; text-decoration: none;
-}
-.store:hover { border-color: var(--navy); }
-.store b { font-size: 16px; color: var(--ink); }
+.stores { display: flex; flex-wrap: wrap; margin-top: 16px; }
+/* Apple badge: 48px tall; the 12px padding is the 1/4-height clear space and keeps the tap target 72px tall. */
+.store { display: block; padding: 12px; margin-left: -12px; line-height: 0; }
+.store img { display: block; height: 48px; width: auto; }
 .platform { margin-top: 14px; font-size: 15px; color: var(--ink-soft); }
 
 /* ---------- phone frame ---------- */
@@ -188,7 +182,7 @@ section.block.tint { background: var(--paper-2); }
         <h1><span class="phrase">用中文聽日本故事，</span><span class="phrase accent">再聽英文或日文。</span></h1>
         <p class="lead">桃太郎、輝夜姬、浦島太郎。每一句先用中文唸，再用英文或日文唸一次，中文附注音。</p>
         <div class="stores">
-          <a class="store" href="https://apps.apple.com/tw/app/id6839874512"><b>App Store</b></a>
+          <a class="store" href="https://apps.apple.com/tw/app/id6839874512"><img src="/img/zh-hant/app-store-badge-zh-tw.svg" alt="在 App Store 下載" width="131" height="48"></a>
         </div>
         <p class="platform">適用 iPhone 和 iPad，已在台灣的 App Store 上架。<br>Android 版尚未推出。</p>
       </div>
