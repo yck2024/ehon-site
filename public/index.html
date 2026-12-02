@@ -81,16 +81,10 @@ p { margin: 0; }
 .hero h1 .accent { color: var(--red); }
 .lead { margin-top: 18px; font-size: 18px; color: var(--ink-soft); max-width: 30em; }
 
-.stores { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-.store {
-  display: inline-flex; flex-direction: column; align-items: flex-start; justify-content: center;
-  min-width: 156px; min-height: 56px; padding: 8px 20px;
-  border: 1.5px solid #b9ad97; border-radius: 16px;
-  background: rgba(255, 253, 248, 0.8); color: var(--ink-soft);
-  font: inherit; line-height: 1.35; text-align: left; text-decoration: none;
-}
-.store:hover { border-color: var(--navy); }
-.store b { font-size: 16px; color: var(--ink); }
+.stores { display: flex; flex-wrap: wrap; margin-top: 16px; }
+/* Apple badge: 48px tall; the 12px padding is the 1/4-height clear space and keeps the tap target 72px tall. */
+.store { display: block; padding: 12px; margin-left: -12px; line-height: 0; }
+.store img { display: block; height: 48px; width: auto; }
 .platform { margin-top: 14px; font-size: 15px; color: var(--ink-soft); }
 
 /* ---------- phone frame ---------- */
@@ -192,7 +186,7 @@ section.block.tint { background: var(--paper-2); }
         <h1>知っている昔ばなしで、<span class="accent">英語を聞く。</span></h1>
         <p class="lead">桃太郎、かぐや姫、浦島太郎。お子さまがもう知っているお話を、日本語と英語で楽しめます。</p>
         <div class="stores">
-          <a class="store" href="https://apps.apple.com/jp/app/id6837913472"><b>App Store</b></a>
+          <a class="store" href="https://apps.apple.com/jp/app/id6837913472"><img src="/img/app-store-badge-ja.svg" alt="App Storeからダウンロード" width="131" height="48"></a>
         </div>
         <p class="platform">iPhone・iPad向け。App Storeで配信中です。<br>Android版は未公開です。</p>
       </div>
@@ -283,6 +277,7 @@ section.block.tint { background: var(--paper-2); }
       <li><a href="/privacy">プライバシーポリシー</a></li>
       <li><a href="/support">サポート</a></li>
     </ul>
+    <p><small>Apple、Appleのロゴ、App Storeは、米国およびその他の国や地域で登録されたApple Inc.の商標です。</small></p>
   </div>
 </footer>
 
