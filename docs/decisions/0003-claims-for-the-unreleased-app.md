@@ -10,7 +10,7 @@ The pages do not state, for any Europe app: a price, which book is free, an icon
 
 ## How-to content
 
-- Steps 1 to 3 are written for both apps; anything specific to one app (which book is free, the 「English だけ」 setting, the 「おとなの へや」 and 「大人的房間」 names, the screenshots) names the app it describes, and a line under the heading says the screenshots and button names are from the live app. The 「English だけ」 setting exists only in the Japan app (`quickModes.secondOnly` is set for `japan-en` and not for `europe-en` in the app project).
+- The how-to steps, the pricing section and the FAQ name the app a detail belongs to. Steps 1 to 3 describe the live Japanese-tales app, and a line under the heading says so (the screenshots and button names, the free book, the purchase model, the reading languages and the 「English だけ」 setting, which exists only in the Japan app: `quickModes.secondOnly` is set for `japan-en` and not for `europe-en` in the app project). The Europe apps get no how-to detail of their own. The 「おとなの へや」 and 「大人的房間」 room names name the app too.
 - The Europe app icon in the app project is a placeholder, so it is not shown.
 
 ## Provisional wording
