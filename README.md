@@ -49,8 +49,10 @@ run `node scripts/apply-apps.mjs` (`--check` only reports whether the pages
 are up to date). To release the Europe apps, set `status` to `live`, fill in
 `url`, and run it: the 近日公開 note becomes the badge. Then also update by hand
 what the script does not write: the `<title>`, description and share image
-(they describe the live app), the pricing paragraph, and the privacy and
-support pages (see [the decisions](docs/decisions/README.md)).
+(they describe the live app), the pricing paragraph, the FAQ answer that says
+when the Europe apps will be available (the まだ公開していません / 還沒有上架 answer in
+`public/index.html` and `public/zh-hant/index.html`, which repeats the 近日公開
+note), and the privacy and support pages (see [the decisions](docs/decisions/README.md)).
 Covers come from the app project's `series/japan-ehon` and `series/europe-ehon`
 images, exported at 384×256 WebP.
 

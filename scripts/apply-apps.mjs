@@ -4,7 +4,9 @@
 //   <!--app-status:ID-->…<!--/app-status-->  "App Storeで配信中" or "近日公開"
 //   <!--app-store:ID-->…<!--/app-store-->     the App Store badge, or the 近日公開 note with no link
 // Run `node scripts/apply-apps.mjs` after editing the data; `--check` only reports whether the
-// pages are up to date (exit code 1 if not). No dependencies.
+// pages are up to date (exit code 1 if not). The script stops with an error, writing nothing,
+// when an opening marker has no close comment of its own before the next opening marker: the
+// rewrite would otherwise replace everything between them. No dependencies.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -13,6 +15,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const data = JSON.parse(readFileSync(join(root, 'data/apps.json'), 'utf8'));
 const pages = ['public/index.html', 'public/zh-hant/index.html'];
 const check = process.argv.includes('--check');
+const opening = '<!--app-';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -39,7 +42,14 @@ for (const page of pages) {
   const file = join(root, page);
   const before = readFileSync(file, 'utf8');
   let count = 0;
-  const after = before.replace(/<!--(app-name|app-status|app-store):([a-z-]+)-->[\s\S]*?<!--\/\1-->/g, (_, kind, id) => {
+  const after = before.replace(/<!--(app-name|app-status|app-store):([a-z-]+)-->[\s\S]*?<!--\/\1-->/g, (match, kind, id, offset) => {
+    const open = `<!--${kind}:${id}-->`;
+    if (match.slice(open.length, match.length - `<!--/${kind}-->`.length).includes(opening)) {
+      const line = before.slice(0, offset).split('\n').length;
+      throw new Error(
+        `${page}:${line}: the <!--${kind}:${id}--> marker is closed by a later <!--/${kind}-->, swallowing page content; add its own <!--/${kind}--> before the next marker`,
+      );
+    }
     count++;
     return `<!--${kind}:${id}-->${render[kind](app(id))}<!--/${kind}-->`;
   });
