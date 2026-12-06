@@ -87,6 +87,23 @@ p { margin: 0; }
 .store img { display: block; height: 48px; width: auto; }
 .platform { margin-top: 14px; font-size: 15px; color: var(--ink-soft); }
 
+/* ---------- app cards: one per series ---------- */
+.series-list { display: grid; gap: 24px; }
+.series { background: var(--card); border: 1px solid var(--line); border-top: 5px solid var(--red); border-radius: var(--radius); padding: 24px 20px 28px; display: grid; gap: 24px; }
+.series.europe { border-top-color: var(--navy); }
+.series h3 { font-size: 22px; color: var(--navy); }
+.series-kind { margin-top: 4px; font-weight: 700; color: var(--red); }
+.series.europe .series-kind { color: var(--navy); }
+.series-info p:not(.series-kind):not(.platform) { margin-top: 10px; color: var(--ink-soft); }
+.series-store { margin-top: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; min-height: 48px; }
+.soon { display: inline-block; padding: 4px 18px; border: 2px solid var(--navy); border-radius: 999px; color: var(--navy); font-weight: 700; line-height: 1.7; }
+.soon-note { font-size: 15px; color: var(--ink-soft); }
+.covers { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px 12px; align-content: start; }
+.covers img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; border-radius: 10px; background: var(--paper-2); box-shadow: 0 6px 14px -8px rgba(38, 56, 106, 0.5); }
+.covers span { display: block; margin-top: 6px; font-size: 14px; line-height: 1.5; color: var(--ink); }
+.shot-note { margin: -12px 0 24px; font-size: 15px; color: var(--ink-soft); }
+.price-text + .price-text { margin-top: 16px; }
+
 /* ---------- phone frame ---------- */
 .phone {
   width: min(250px, 66vw); margin: 0 auto;
@@ -162,6 +179,8 @@ section.block.tint { background: var(--paper-2); }
   .split.flip { grid-template-columns: 0.8fr 1.2fr; }
   .split.flip > .phone { order: -1; }
   .reasons { grid-template-columns: 1fr 1fr; gap: 20px; }
+  .series { grid-template-columns: 0.7fr 1.3fr; gap: 40px; padding: 32px 32px 36px; align-items: start; }
+  .covers { grid-template-columns: repeat(4, 1fr); }
 }
 </style>
 </head>
@@ -171,7 +190,7 @@ section.block.tint { background: var(--paper-2); }
   <div class="wrap">
     <span class="brand">
       <img src="/img/app-icon.webp" width="36" height="36" alt="">
-      えいごで むかしばなし えほん
+      むかしばなし えほん
     </span>
     <a class="lang-link" href="/zh-hant/" hreflang="zh-Hant-TW" lang="zh-Hant-TW">繁體中文</a>
   </div>
@@ -184,14 +203,59 @@ section.block.tint { background: var(--paper-2); }
     <div class="wrap hero-grid">
       <div>
         <h1>知っている昔ばなしで、<span class="accent">英語を聞く。</span></h1>
-        <p class="lead">桃太郎、かぐや姫、浦島太郎。お子さまがもう知っているお話を、日本語と英語で楽しめます。</p>
+        <p class="lead">桃太郎やかぐや姫、ウサギとカメ、三びきのこぶた。お子さまがもう知っているお話を、日本語と英語で楽しめます。</p>
         <div class="stores">
-          <a class="store" href="https://apps.apple.com/jp/app/id6837913472"><img src="/img/app-store-badge-ja.svg" alt="App Storeからダウンロード" width="131" height="48"></a>
+          <!--app-store:japan-ja--><a class="store" href="https://apps.apple.com/jp/app/id6837913472"><img src="/img/app-store-badge-ja.svg" alt="App Storeからダウンロード" width="131" height="48"></a><!--/app-store-->
         </div>
-        <p class="platform">iPhone・iPad向け。App Storeで配信中です。<br>Android版は未公開です。</p>
+        <p class="platform"><!--app-name:japan-ja-->えいごで むかしばなし えほん<!--/app-name-->｜日本の昔ばなし：<!--app-status:japan-ja-->App Storeで配信中<!--/app-status--><br><!--app-name:europe-ja-->せかいの むかしばなし（仮）<!--/app-name-->｜ヨーロッパの昔ばなし：<!--app-status:europe-ja-->近日公開<!--/app-status--><br>iPhone・iPad向け。Android版は未公開です。</p>
       </div>
       <div class="phone">
-        <img src="/img/shelf.webp" width="750" height="1626" alt="アプリの本だな画面。桃太郎は無料で、ほかの昔ばなしにはロックがかかっています" fetchpriority="high">
+        <img src="/img/shelf.webp" width="750" height="1626" alt="「えいごで むかしばなし えほん」の本だな画面。桃太郎は無料で、ほかの昔ばなしにはロックがかかっています" fetchpriority="high">
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== アプリは2つ ===== -->
+  <section class="block" id="apps" aria-labelledby="apps-title">
+    <div class="wrap">
+      <h2 id="apps-title">えほんのアプリは、2つ</h2>
+      <div class="series-list">
+        <article class="series" aria-labelledby="series-japan">
+          <div class="series-info">
+            <h3 id="series-japan"><!--app-name:japan-ja-->えいごで むかしばなし えほん<!--/app-name--></h3>
+            <p class="series-kind">日本の昔ばなし 8さつ</p>
+            <p>桃太郎、かぐや姫、浦島太郎など。日本語と英語で、聞いて読めます。</p>
+            <div class="series-store"><!--app-store:japan-ja--><a class="store" href="https://apps.apple.com/jp/app/id6837913472"><img src="/img/app-store-badge-ja.svg" alt="App Storeからダウンロード" width="131" height="48"></a><!--/app-store--></div>
+          </div>
+          <ul class="covers" role="list">
+          <li><img src="/img/books/japan/kasa-jizo.webp" width="384" height="256" alt="" loading="lazy" decoding="async"><span>笠地蔵</span></li>
+          <li><img src="/img/books/japan/momotaro.webp" width="384" height="256" alt="" loading="lazy" decoding="async"><span>桃太郎</span></li>
+          <li><img src="/img/books/japan/kaguya-hime.webp" width="384" height="256" alt="" loading="lazy" decoding="async"><span>かぐや姫</span></li>
+          <li><img src="/img/books/japan/urashima-taro.webp" width="384" height="256" alt="" loading="lazy" decoding="async"><span>浦島太郎</span></li>
+          <li><img src="/img/books/japan/hanasaka-jiisan.webp" width="384" height="256" alt="" loading="lazy" decoding="async"><span>はなさかじいさん</span></li>
+          <li><img src="/img/books/japan/omusubi-kororin.webp" width="384" height="256" alt="" loading="lazy" decoding="async"><span>おむすびころりん</span></li>
+          <li><img src="/img/books/japan/issun-boshi.webp" width="384" height="256" alt="" loading="lazy" decoding="async"><span>一寸法師</span></li>
+          <li><img src="/img/books/japan/tsuru-no-ongaeshi.webp" width="384" height="256" alt="" loading="lazy" decoding="async"><span>鶴の恩返し</span></li>
+          </ul>
+        </article>
+        <article class="series europe" aria-labelledby="series-europe">
+          <div class="series-info">
+            <h3 id="series-europe"><!--app-name:europe-ja-->せかいの むかしばなし（仮）<!--/app-name--></h3>
+            <p class="series-kind">ヨーロッパの昔ばなし 8さつ</p>
+            <p>ギリシャ、イギリス、北欧、ドイツ、デンマークのお話。日本語と英語で、聞いて読めます。</p>
+            <div class="series-store"><!--app-store:europe-ja--><span class="soon">近日公開</span><span class="soon-note">公開したら、このページに App Store のリンクをのせます。</span><!--/app-store--></div>
+          </div>
+          <ul class="covers" role="list">
+          <li><img src="/img/books/europe/hare-and-tortoise.webp" width="384" height="256" alt="" loading="lazy" decoding="async"><span>ウサギとカメ</span></li>
+          <li><img src="/img/books/europe/three-little-pigs.webp" width="384" height="256" alt="" loading="lazy" decoding="async"><span>三びきのこぶた</span></li>
+          <li><img src="/img/books/europe/north-wind-and-sun.webp" width="384" height="256" alt="" loading="lazy" decoding="async"><span>北風と太陽</span></li>
+          <li><img src="/img/books/europe/king-midas.webp" width="384" height="256" alt="" loading="lazy" decoding="async"><span>ミダス王の金の手</span></li>
+          <li><img src="/img/books/europe/thors-hammer.webp" width="384" height="256" alt="" loading="lazy" decoding="async"><span>トールのハンマー</span></li>
+          <li><img src="/img/books/europe/three-billy-goats.webp" width="384" height="256" alt="" loading="lazy" decoding="async"><span>三びきのやぎ</span></li>
+          <li><img src="/img/books/europe/bremen-musicians.webp" width="384" height="256" alt="" loading="lazy" decoding="async"><span>ブレーメンの音楽隊</span></li>
+          <li><img src="/img/books/europe/ugly-duckling.webp" width="384" height="256" alt="" loading="lazy" decoding="async"><span>みにくいアヒルの子</span></li>
+          </ul>
+        </article>
       </div>
     </div>
   </section>
@@ -201,14 +265,15 @@ section.block.tint { background: var(--paper-2); }
     <div class="wrap split">
       <div>
         <h2 id="howto-title">つかいかた</h2>
+        <p class="shot-note">どちらのアプリも、つかいかたは同じです。画面の写真と、ボタンの名前は「<!--app-name:japan-ja-->えいごで むかしばなし えほん<!--/app-name-->」のものです。</p>
         <ol class="steps" role="list">
           <li>
             <h3>えほんを えらぶ</h3>
-            <p>ほんだなで、むりょうの「桃太郎」をひらきます。ほかのえほんは、一度きりのお買い上げで ひらきます（<a href="#price">りょうきん</a>）。</p>
+            <p>ほんだなで、むりょうのえほんをひらきます。「<!--app-name:japan-ja-->えいごで むかしばなし えほん<!--/app-name-->」では「桃太郎」が むりょうで、ほかのえほんは、一度きりのお買い上げで ひらきます（<a href="#price">りょうきん</a>）。</p>
           </li>
           <li>
             <h3>きいて、いっしょに よむ</h3>
-            <p>再生ボタン（▶）をおすと読み上げがはじまり、文をタップするとその文を聞けます。一文ずつ、ゆっくり読み上げます。絵を見ながら、日本語と英語を行き来できます。英語だけで楽しみたいときは、えほんを開いて、歯車のボタンの「ことば と もじ」から「English だけ」を選べます。英語の文だけが表示され、読み上げも英語だけになります。</p>
+            <p>再生ボタン（▶）をおすと読み上げがはじまり、文をタップするとその文を聞けます。一文ずつ、ゆっくり読み上げます。絵を見ながら、日本語と英語を行き来できます。「<!--app-name:japan-ja-->えいごで むかしばなし えほん<!--/app-name-->」で英語だけで楽しみたいときは、えほんを開いて、歯車のボタンの「ことば と もじ」から「English だけ」を選べます。英語の文だけが表示され、読み上げも英語だけになります。</p>
           </li>
           <li>
             <h3>おうちの人の声で よむ</h3>
@@ -217,7 +282,7 @@ section.block.tint { background: var(--paper-2); }
         </ol>
       </div>
       <div class="phone">
-        <img src="/img/book-page.webp" width="750" height="1626" alt="桃太郎を読む画面。絵の下に日本語と英語の文があり、その下に再生ボタンなどの操作ボタンがあります" loading="lazy" decoding="async">
+        <img src="/img/book-page.webp" width="750" height="1626" alt="「えいごで むかしばなし えほん」で桃太郎を読む画面。絵の下に日本語と英語の文があり、その下に再生ボタンなどの操作ボタンがあります" loading="lazy" decoding="async">
       </div>
     </div>
   </section>
@@ -240,7 +305,8 @@ section.block.tint { background: var(--paper-2); }
     <div class="wrap split flip">
       <div>
         <h2 id="price-title">りょうきん</h2>
-        <p class="price-text"><strong>さいしょの1さつは無料。</strong>ぜんぶで8さつ、<strong>¥800</strong>の一度きりのお買い上げで、のこりの7さつがひらきます。</p>
+        <p class="price-text"><!--app-name:japan-ja-->えいごで むかしばなし えほん<!--/app-name-->は、<strong>さいしょの1さつは無料。</strong>ぜんぶで8さつ、<strong>¥800</strong>の一度きりのお買い上げで、のこりの7さつがひらきます。</p>
+        <p class="price-text"><!--app-name:europe-ja-->せかいの むかしばなし（仮）<!--/app-name-->の りょうきんは、公開のときにお知らせします。</p>
       </div>
       <div class="phone">
         <img src="/img/unlock-screen.webp" width="750" height="1626" alt="「おとなの かたへ」の画面。えらんだ えほんの絵と、「¥800で ぜんぶの えほんを ひらく」ボタン、「購入を 復元する」と「コードを つかう」のボタン" loading="lazy" decoding="async">
@@ -263,7 +329,15 @@ section.block.tint { background: var(--paper-2); }
         </div>
         <div>
           <dt>買ったあと、機種を変えたら？</dt>
-          <dd>購入時と同じApple AccountでApp Storeにサインインし、ロック中のえほんから「購入を 復元する」をタップすると、購入済みの7さつを再び読めます。録音や読書の記録は端末内だけに保存されるため、新しい端末には引き継がれません。</dd>
+          <dd>「<!--app-name:japan-ja-->えいごで むかしばなし えほん<!--/app-name-->」は、購入時と同じApple AccountでApp Storeにサインインし、ロック中のえほんから「購入を 復元する」をタップすると、購入済みの7さつを再び読めます。録音や読書の記録は端末内だけに保存されるため、新しい端末には引き継がれません。</dd>
+        </div>
+        <div>
+          <dt>2つのアプリは、何がちがいますか。</dt>
+          <dd>えほんがちがいます。「<!--app-name:japan-ja-->えいごで むかしばなし えほん<!--/app-name-->」は日本の昔ばなし、「<!--app-name:europe-ja-->せかいの むかしばなし（仮）<!--/app-name-->」はヨーロッパの昔ばなしです。どちらも、1つのアプリの中で えほんを えらんで、聞いて読めます。</dd>
+        </div>
+        <div>
+          <dt>「<!--app-name:europe-ja-->せかいの むかしばなし（仮）<!--/app-name-->」は、いつ使えますか。</dt>
+          <dd>まだ公開していません。公開したら、このページに App Store のリンクをのせます。</dd>
         </div>
       </dl>
     </div>

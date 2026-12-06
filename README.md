@@ -1,6 +1,9 @@
 # ehon-site
 
-This Japanese site for the app えいごで むかしばなし えほん is served
+This site is the how-to-use page for two picture-book series, each with a
+Japan app and a Taiwan app: eight Japanese tales (live) and eight European
+tales (not in the App Store yet; names tentative). Each landing page shows
+both series. The Japanese site, for the app えいごで むかしばなし えほん, is served
 at <https://ehon.kengblog.com/>. The app is on the
 [Japan App Store](https://apps.apple.com/jp/app/id6837913472). Use its
 [privacy policy](https://ehon.kengblog.com/privacy) and
@@ -26,13 +29,30 @@ public/
   zh-hant/{index,privacy,support}.html  日本故事繪本's pages, in Traditional Chinese
   img/{shelf,book-page,unlock-screen}.webp  app screenshots in the phone frames
   img/zh-hant/{shelf,book-page,unlock-screen}.webp  日本故事繪本's screenshots
+  img/books/{japan,europe}/*.webp  the 16 book covers, 384×256, shared by both languages
   img/app-icon.webp  decorative header icon
   img/og-image.jpg   shared 1200×630 link preview image
   favicon-32.png     browser favicon
   apple-touch-icon.png  iOS Home Screen bookmark icon
   _headers        response headers for Cloudflare static assets
 wrangler.jsonc    Cloudflare Worker config (static assets + custom domain)
+data/apps.json    app names, App Store links and release status
+scripts/apply-apps.mjs  writes data/apps.json into the landing pages
+docs/decisions/   why the site is the way it is (see its README)
 ```
+
+## App names and store links
+
+Each app's name, App Store link and release status are in `data/apps.json`;
+the landing pages carry them between marker comments. After editing the data,
+run `node scripts/apply-apps.mjs` (`--check` only reports whether the pages
+are up to date). To release the Europe apps, set `status` to `live`, fill in
+`url`, and run it: the 近日公開 note becomes the badge. Then also update by hand
+what the script does not write: the `<title>`, description and share image
+(they describe the live app), the pricing paragraph, and the privacy and
+support pages (see [the decisions](docs/decisions/README.md)).
+Covers come from the app project's `series/japan-ehon` and `series/europe-ehon`
+images, exported at 384×256 WebP.
 
 ## Editing the wording
 
