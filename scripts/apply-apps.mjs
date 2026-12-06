@@ -5,8 +5,9 @@
 //   <!--app-store:ID-->…<!--/app-store-->     the App Store badge, or the 近日公開 note with no link
 // Run `node scripts/apply-apps.mjs` after editing the data; `--check` only reports whether the
 // pages are up to date (exit code 1 if not). Every page is validated before any page is written:
-// the script stops, writing nothing, when a marker has no close comment of its own, and when an
-// app marker is left that the script cannot write. No dependencies.
+// the script stops, writing nothing, when a marker body runs into another app comment, and when a
+// comment that starts with "app" (any case, optionally spaced or slashed) is left over that it did
+// not write itself. No dependencies.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -16,7 +17,7 @@ const data = JSON.parse(readFileSync(join(root, 'data/apps.json'), 'utf8'));
 const pages = ['public/index.html', 'public/zh-hant/index.html'];
 const check = process.argv.includes('--check');
 const marker = /<!--(app-name|app-status|app-store):([a-z-]+)-->[\s\S]*?<!--\/\1-->/g;
-const anyMarker = /<!--\/?app-[^>]*-->/g;
+const appComments = new RegExp(/<!--\s*\/?\s*app/i.source, 'gi');
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -45,7 +46,7 @@ const rendered = pages.map((page) => {
   const after = before.replace(marker, (match, kind, id, offset) => {
     const open = `<!--${kind}:${id}-->`;
     const body = match.slice(open.length, match.length - `<!--/${kind}-->`.length);
-    if (/<!--\/?app-/.test(body)) {
+    if ([...body.matchAll(appComments)][0]) {
       const line = before.slice(0, offset).split('\n').length;
       throw new Error(
         `${page}:${line}: the <!--${kind}:${id}--> marker runs past its own content into another app marker; close it with <!--/${kind}--> first`,
@@ -55,10 +56,13 @@ const rendered = pages.map((page) => {
     return `${open}${render[kind](app(id))}<!--/${kind}-->`;
   });
   if (!count) throw new Error(`${page}: no app markers found`);
-  const unhandled = after.replace(marker, '').match(anyMarker);
-  if (unhandled) {
+  const written = [...after.matchAll(marker)].map((m) => [m.index, m.index + m[0].length]);
+  const leftover = [...after.matchAll(appComments)].find((m) => !written.some(([s, e]) => m.index >= s && m.index < e));
+  if (leftover) {
+    const [comment] = after.slice(leftover.index).match(/^<!--[\s\S]*?-->/) ?? [leftover[0]];
+    const line = after.slice(0, leftover.index).split('\n').length;
     throw new Error(
-      `${page}: ${unhandled.join(' ')} cannot be written: use one of app-name, app-status or app-store, a lowercase id, and a matching close comment`,
+      `${page}:${line}: ${comment} is not a marker this script can write; use <!--app-name:ID-->, <!--app-status:ID--> or <!--app-store:ID-->, with a lowercase id and a matching close comment`,
     );
   }
   return { page, file, before, after, count };
