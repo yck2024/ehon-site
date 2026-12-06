@@ -49,10 +49,12 @@ the landing pages carry them between marker comments, `<!--app-name:ID-->`,
 `<!--/app-status-->` or `<!--/app-store-->`. After editing the data, run
 `node scripts/apply-apps.mjs` (`--check` only reports whether the pages are up to
 date). Both stop, reporting the page and line and writing neither page, when a
-landing page carries a comment the script cannot write that begins with `app-`,
-`app_` or `app:` (any case, optionally spaced or slashed): an opener with no
-close comment of its own, or one whose body runs into the next app comment.
-Other misspellings of a marker are not detected. To release the Europe apps, set `status` to `live`, fill in
+landing page carries a comment the script cannot write that names
+`name`/`status`/`store` after `app` (any case, optionally spaced or slashed, so
+`<!--appname:ID-->`, `<!-- app_name:ID-->` and `<!--APP-NAME:ID-->` all count):
+an opener with no close comment of its own, or one whose body runs into the next
+app comment. A misspelling that loses those letters (`<!--ap-name:ID-->`) is not
+detected. To release the Europe apps, set `status` to `live`, fill in
 `url`, and run it: the 近日公開 note becomes the badge. Then also update by hand
 what the script does not write: the `<title>`, description and share image
 (they describe the live app), the pricing paragraph, the FAQ answer that says
