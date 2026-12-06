@@ -9,7 +9,7 @@ The site was the how-to-use page for one app per country: えいごで むかし
 ## Decision
 
 - `/` (Japanese) and `/zh-hant/` (Traditional Chinese) each show both series in one `#apps` section: one card per app, with its eight book covers and either the App Store badge or a 近日公開 / 即將推出 note.
-- The how-to steps, the pricing section and the FAQ stay on the same page and say which app a detail belongs to. The anchors `#howto` and `#price` stay, because the support page links to `/#howto`.
+- The how-to steps, the pricing section and the FAQ stay on the same page and say which app a detail belongs to. The anchors `#howto` and `#price` stay, because the support page links to `/#howto` and the how-to steps link to `#price`.
 - Covers are the real cover art from the app project, exported at 384×256 WebP into `public/img/books/{japan,europe}/` and shared by both languages.
 - The header brand is a series-neutral label with the existing app icon (むかしばなし えほん, 故事繪本), because the page no longer belongs to one app.
 

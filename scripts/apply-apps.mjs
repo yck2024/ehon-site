@@ -1,14 +1,14 @@
 // Writes the app names, App Store links and release status from data/apps.json into the
 // landing pages, between the marker comments in public/index.html and public/zh-hant/index.html:
 //   <!--app-name:ID-->…<!--/app-name-->      the app's name
-//   <!--app-status:ID-->…<!--/app-status-->  "App Storeで配信中" or "近日公開"
+//   <!--app-status:ID-->…<!--/app-status-->  the status line, from labels.<lang>.<status>
 //   <!--app-store:ID-->…<!--/app-store-->     the App Store badge, or the 近日公開 note with no link
 // Run `node scripts/apply-apps.mjs` after editing the data; `--check` only reports whether the
 // pages are up to date (exit code 1 if not). Every page is validated before any page is written:
 // the script stops, writing nothing, when a marker body runs into another app comment, and when a
-// comment it did not write itself names name/status/store after "app" (any case, optionally
-// spaced or slashed): <!--appname:ID-->, <!-- app_name:ID--> and <!--APP-NAME:ID--> all count;
-// a misspelling that loses those letters (<!--ap-name:ID-->) is not detected. No dependencies.
+// comment it did not write itself looks like one of the markers above but is not spelled exactly
+// as shown (see README.md, "App names and store links", for which misspellings are caught).
+// No dependencies.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';

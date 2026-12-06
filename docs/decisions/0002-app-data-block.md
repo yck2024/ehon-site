@@ -8,7 +8,7 @@ The Europe app names are tentative (せかいの むかしばなし（仮）, �
 
 ## Decision
 
-`data/apps.json` holds, for each of the four apps (`japan-ja`, `europe-ja`, `japan-zh`, `europe-zh`): the name, `status` (`live` or `soon`), the App Store `url`, and the badge file. It also holds the wording of the status labels per language.
+`data/apps.json` holds, for each of the four apps (`japan-ja`, `europe-ja`, `japan-zh`, `europe-zh`): the name, `status` (`live` or `soon`), the App Store `url`, and the badge file. It also holds, per language, the wording of the status labels, the badge `alt` text and the note shown while an app is unreleased.
 
 `node scripts/apply-apps.mjs` writes those values into the marker comments in the two landing pages and commits the result as ordinary static HTML:
 
@@ -16,9 +16,9 @@ The Europe app names are tentative (せかいの むかしばなし（仮）, �
 - `<!--app-status:ID-->…<!--/app-status-->` the status line
 - `<!--app-store:ID-->…<!--/app-store-->` the badge link, or the 近日公開 pill with a note and no link
 
-`node scripts/apply-apps.mjs --check` exits 1 if a page is out of date. It also rejects a `live` app with no URL and a `soon` app with a URL.
+`node scripts/apply-apps.mjs --check` exits 1 if a page is out of date. Both commands reject a `live` app with no URL and a `soon` app with a URL.
 
-Only those three spellings with a lowercase id are written. Both commands stop with the page and line, writing neither page, when a landing page carries a comment they cannot write that names `name`/`status`/`store` after `app` (any case, optionally spaced or slashed, so `<!--appname:ID-->`, `<!-- app_name:ID-->` and `<!--APP-NAME:ID-->` all count): an opener with no close comment of its own, or one whose body runs into the next app comment. A misspelling that loses those letters (`<!--ap-name:ID-->`) is not detected, and ordinary page comments are left alone.
+Only those three spellings with a lowercase id are written. Both commands refuse to write when a landing page carries a near-miss of one of them, naming the page and the marker and exiting non-zero, so a hand-typed value cannot survive silently. [`README.md`](../../README.md#app-names-and-store-links) owns the exact shapes that are and are not detected; the header comment of `scripts/apply-apps.mjs` points there too.
 
 To release the Europe app: set `status` to `live`, fill in `url`, run the script. To rename it: change `name`, run the script.
 
@@ -29,4 +29,4 @@ To release the Europe app: set `status` to `live`, fill in `url`, run the script
 
 ## Limits
 
-Names inside `<title>`, `<meta>` and `alt` attributes cannot hold comments, so they are not generated. They name only the live apps, which are final.
+Names inside `<title>` and `<meta>` cannot hold comments, so they are not generated, and neither is the share image. They name only the live apps, which are final. The one `alt` that is generated is the badge's, from `labels.<lang>.badgeAlt`.
