@@ -6,8 +6,8 @@
 // Run `node scripts/apply-apps.mjs` after editing the data; `--check` only reports whether the
 // pages are up to date (exit code 1 if not). Every page is validated before any page is written:
 // the script stops, writing nothing, when a marker body runs into another app comment, and when a
-// comment that starts with "app" (any case, optionally spaced or slashed) is left over that it did
-// not write itself. No dependencies.
+// comment that begins with app-, app_ or app: (any case, optionally spaced or slashed) is left
+// over that it did not write itself. Other misspellings are not detected. No dependencies.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -17,7 +17,7 @@ const data = JSON.parse(readFileSync(join(root, 'data/apps.json'), 'utf8'));
 const pages = ['public/index.html', 'public/zh-hant/index.html'];
 const check = process.argv.includes('--check');
 const marker = /<!--(app-name|app-status|app-store):([a-z-]+)-->[\s\S]*?<!--\/\1-->/g;
-const appComments = new RegExp(/<!--\s*\/?\s*app/i.source, 'gi');
+const appComments = new RegExp(/<!--\s*\/?\s*app[-_:]/i.source, 'gi');
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 

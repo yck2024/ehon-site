@@ -18,7 +18,7 @@ The Europe app names are tentative (せかいの むかしばなし（仮）, �
 
 `node scripts/apply-apps.mjs --check` exits 1 if a page is out of date. It also rejects a `live` app with no URL and a `soon` app with a URL.
 
-Only those three spellings with a lowercase id are written. Both commands stop with the page and line, writing neither page, when a landing page carries an app comment they cannot write: a misspelled marker, an opener with no close comment of its own, or a marker whose body runs into the next app comment.
+Only those three spellings with a lowercase id are written. Both commands stop with the page and line, writing neither page, when a landing page carries a comment they cannot write that begins with `app-`, `app_` or `app:` (any case, optionally spaced or slashed): an opener with no close comment of its own, or one whose body runs into the next app comment. Other misspellings of a marker are not detected, and ordinary page comments are left alone.
 
 To release the Europe app: set `status` to `live`, fill in `url`, run the script. To rename it: change `name`, run the script.
 
