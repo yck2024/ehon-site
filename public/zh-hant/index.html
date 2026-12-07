@@ -83,6 +83,23 @@ p { margin: 0; }
 .store img { display: block; height: 48px; width: auto; }
 .platform { margin-top: 14px; font-size: 15px; color: var(--ink-soft); }
 
+/* ---------- app cards: one per series ---------- */
+.series-list { display: grid; gap: 24px; }
+.series { background: var(--card); border: 1px solid var(--line); border-top: 5px solid var(--red); border-radius: var(--radius); padding: 24px 20px 28px; display: grid; gap: 24px; }
+.series.europe { border-top-color: var(--navy); }
+.series h3 { font-size: 22px; color: var(--navy); }
+.series-kind { margin-top: 4px; font-weight: 700; color: var(--red); }
+.series.europe .series-kind { color: var(--navy); }
+.series-info p:not(.series-kind):not(.platform) { margin-top: 10px; color: var(--ink-soft); }
+.series-store { margin-top: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; min-height: 48px; }
+.soon { display: inline-block; padding: 4px 18px; border: 2px solid var(--navy); border-radius: 999px; color: var(--navy); font-weight: 700; line-height: 1.7; }
+.soon-note { font-size: 15px; color: var(--ink-soft); }
+.covers { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px 12px; align-content: start; }
+.covers img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; border-radius: 10px; background: var(--paper-2); box-shadow: 0 6px 14px -8px rgba(38, 56, 106, 0.5); }
+.covers span { display: block; margin-top: 6px; font-size: 14px; line-height: 1.5; color: var(--ink); }
+.shot-note { margin: -12px 0 24px; font-size: 15px; color: var(--ink-soft); }
+.price-text + .price-text { margin-top: 16px; }
+
 /* ---------- phone frame ---------- */
 .phone {
   width: min(250px, 66vw); margin: 0 auto;
@@ -158,6 +175,8 @@ section.block.tint { background: var(--paper-2); }
   .split.flip { grid-template-columns: 0.8fr 1.2fr; }
   .split.flip > .phone { order: -1; }
   .reasons { grid-template-columns: 1fr 1fr; gap: 20px; }
+  .series { grid-template-columns: 0.7fr 1.3fr; gap: 40px; padding: 32px 32px 36px; align-items: start; }
+  .covers { grid-template-columns: repeat(4, 1fr); }
 }
 </style>
 </head>
@@ -167,7 +186,7 @@ section.block.tint { background: var(--paper-2); }
   <div class="wrap">
     <span class="brand">
       <img src="/img/app-icon.webp" width="36" height="36" alt="">
-      日本故事繪本
+      故事繪本
     </span>
     <a class="lang-link" href="/" hreflang="ja" lang="ja">日本語</a>
   </div>
@@ -182,12 +201,57 @@ section.block.tint { background: var(--paper-2); }
         <h1><span class="phrase">用中文聽日本故事，</span><span class="phrase accent">再聽英文或日文。</span></h1>
         <p class="lead">桃太郎、輝夜姬、浦島太郎。每一句先用中文唸，再用英文或日文唸一次，中文附注音。</p>
         <div class="stores">
-          <a class="store" href="https://apps.apple.com/tw/app/id6839874512"><img src="/img/zh-hant/app-store-badge-zh-tw.svg" alt="在 App Store 下載" width="131" height="48"></a>
+          <!--app-store:japan-zh--><a class="store" href="https://apps.apple.com/tw/app/id6839874512"><img src="/img/zh-hant/app-store-badge-zh-tw.svg" alt="在 App Store 下載" width="131" height="48"></a><!--/app-store-->
         </div>
-        <p class="platform">適用 iPhone 和 iPad，已在台灣的 App Store 上架。<br>Android 版尚未推出。</p>
+        <p class="platform"><!--app-name:japan-zh-->日本故事繪本<!--/app-name-->：<!--app-status:japan-zh-->已在台灣 App Store 上架<!--/app-status--><br><!--app-name:europe-zh-->歐洲故事繪本（暫定）<!--/app-name-->：<!--app-status:europe-zh-->即將推出<!--/app-status--><br>適用 iPhone 和 iPad。Android 版尚未推出。</p>
       </div>
       <div class="phone">
-        <img src="/img/zh-hant/shelf.webp" width="750" height="1630" alt="App 的書架畫面。《桃太郎》免費，其他繪本標示「未解鎖」" fetchpriority="high">
+        <img src="/img/zh-hant/shelf.webp" width="750" height="1630" alt="「日本故事繪本」的書架畫面。《桃太郎》免費，其他繪本標示「未解鎖」" fetchpriority="high">
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 兩個 App ===== -->
+  <section class="block" id="apps" aria-labelledby="apps-title">
+    <div class="wrap">
+      <h2 id="apps-title">兩個繪本 App</h2>
+      <div class="series-list">
+        <article class="series" aria-labelledby="series-japan">
+          <div class="series-info">
+            <h3 id="series-japan"><!--app-name:japan-zh-->日本故事繪本<!--/app-name--></h3>
+            <p class="series-kind">日本故事 8 本</p>
+            <p>桃太郎、輝夜姬、浦島太郎等。中文附注音，再聽英文或日文。</p>
+            <div class="series-store"><!--app-store:japan-zh--><a class="store" href="https://apps.apple.com/tw/app/id6839874512"><img src="/img/zh-hant/app-store-badge-zh-tw.svg" alt="在 App Store 下載" width="131" height="48"></a><!--/app-store--></div>
+          </div>
+          <ul class="covers" role="list">
+          <li><img src="/img/books/japan/kasa-jizo.webp" width="384" height="256" alt="" loading="lazy" decoding="async"><span>斗笠地藏</span></li>
+          <li><img src="/img/books/japan/momotaro.webp" width="384" height="256" alt="" loading="lazy" decoding="async"><span>桃太郎</span></li>
+          <li><img src="/img/books/japan/kaguya-hime.webp" width="384" height="256" alt="" loading="lazy" decoding="async"><span>輝夜姬</span></li>
+          <li><img src="/img/books/japan/urashima-taro.webp" width="384" height="256" alt="" loading="lazy" decoding="async"><span>浦島太郎</span></li>
+          <li><img src="/img/books/japan/hanasaka-jiisan.webp" width="384" height="256" alt="" loading="lazy" decoding="async"><span>開花爺爺</span></li>
+          <li><img src="/img/books/japan/omusubi-kororin.webp" width="384" height="256" alt="" loading="lazy" decoding="async"><span>飯糰滾呀滾</span></li>
+          <li><img src="/img/books/japan/issun-boshi.webp" width="384" height="256" alt="" loading="lazy" decoding="async"><span>一寸法師</span></li>
+          <li><img src="/img/books/japan/tsuru-no-ongaeshi.webp" width="384" height="256" alt="" loading="lazy" decoding="async"><span>白鶴報恩</span></li>
+          </ul>
+        </article>
+        <article class="series europe" aria-labelledby="series-europe">
+          <div class="series-info">
+            <h3 id="series-europe"><!--app-name:europe-zh-->歐洲故事繪本（暫定）<!--/app-name--></h3>
+            <p class="series-kind">歐洲故事 8 本</p>
+            <p>來自希臘、英國、北歐、德國和丹麥的故事。</p>
+            <div class="series-store"><!--app-store:europe-zh--><span class="soon">即將推出</span><span class="soon-note">上架後，這裡會放上 App Store 的連結。</span><!--/app-store--></div>
+          </div>
+          <ul class="covers" role="list">
+          <li><img src="/img/books/europe/hare-and-tortoise.webp" width="384" height="256" alt="" loading="lazy" decoding="async"><span>龜兔賽跑</span></li>
+          <li><img src="/img/books/europe/three-little-pigs.webp" width="384" height="256" alt="" loading="lazy" decoding="async"><span>三隻小豬</span></li>
+          <li><img src="/img/books/europe/north-wind-and-sun.webp" width="384" height="256" alt="" loading="lazy" decoding="async"><span>北風與太陽</span></li>
+          <li><img src="/img/books/europe/king-midas.webp" width="384" height="256" alt="" loading="lazy" decoding="async"><span>米達斯王的點金手</span></li>
+          <li><img src="/img/books/europe/thors-hammer.webp" width="384" height="256" alt="" loading="lazy" decoding="async"><span>索爾的鎚子</span></li>
+          <li><img src="/img/books/europe/three-billy-goats.webp" width="384" height="256" alt="" loading="lazy" decoding="async"><span>三隻山羊</span></li>
+          <li><img src="/img/books/europe/bremen-musicians.webp" width="384" height="256" alt="" loading="lazy" decoding="async"><span>不來梅樂隊</span></li>
+          <li><img src="/img/books/europe/ugly-duckling.webp" width="384" height="256" alt="" loading="lazy" decoding="async"><span>醜小鴨</span></li>
+          </ul>
+        </article>
       </div>
     </div>
   </section>
@@ -197,23 +261,24 @@ section.block.tint { background: var(--paper-2); }
     <div class="wrap split">
       <div>
         <h2 id="howto-title">使用方式</h2>
+        <p class="shot-note">畫面圖和按鈕名稱是「<!--app-name:japan-zh-->日本故事繪本<!--/app-name-->」的。用法說明也是這個 App 的。</p>
         <ol class="steps" role="list">
           <li>
             <h3>選一本繪本</h3>
-            <p>在書架上，打開免費的《桃太郎》。其他繪本，只要購買一次就全部打開（<a href="#price">價格</a>）。</p>
+            <p>在書架上，打開免費的繪本（<a href="#price">價格</a>）。「<!--app-name:japan-zh-->日本故事繪本<!--/app-name-->」免費的是《桃太郎》，其他繪本只要購買一次就全部打開。</p>
           </li>
           <li>
             <h3>邊聽邊一起看</h3>
-            <p>按 ▶ 開始唸，也可以點句子聽那一句。每一句先唸中文，再唸英文或日文。第二語言可以在設定裡選，也可以只聽中文。</p>
+            <p>按 ▶ 開始唸，也可以點句子聽那一句。「<!--app-name:japan-zh-->日本故事繪本<!--/app-name-->」每一句先唸中文，再唸英文或日文。第二語言可以在設定裡選，也可以只聽中文。</p>
           </li>
           <li>
             <h3>用家人的聲音唸</h3>
-            <p>在「大人的房間」裡，可以用爸爸、媽媽或家人的聲音錄繪本（最多 5 個人）。睡前，就聽熟悉的聲音。</p>
+            <p>在「<!--app-name:japan-zh-->日本故事繪本<!--/app-name-->」裡，可以在「大人的房間」用爸爸、媽媽或家人的聲音錄繪本（最多 5 個人）。睡前，就聽熟悉的聲音。</p>
           </li>
         </ol>
       </div>
       <div class="phone">
-        <img src="/img/zh-hant/book-page.webp" width="750" height="1630" alt="看《桃太郎》的畫面。圖的下面是附注音的中文和英文句子，最下面有播放鍵等按鈕" loading="lazy" decoding="async">
+        <img src="/img/zh-hant/book-page.webp" width="750" height="1630" alt="在「日本故事繪本」裡看《桃太郎》的畫面。圖的下面是附注音的中文和英文句子，最下面有播放鍵等按鈕" loading="lazy" decoding="async">
       </div>
     </div>
   </section>
@@ -222,6 +287,7 @@ section.block.tint { background: var(--paper-2); }
   <section class="block" id="why" aria-labelledby="why-title">
     <div class="wrap">
       <h2 id="why-title">親子一起看的重點</h2>
+      <p class="shot-note">「<!--app-name:japan-zh-->日本故事繪本<!--/app-name-->」的重點。</p>
       <ul class="reasons" role="list">
         <li><strong>中文附注音，再聽英文或日文。</strong><span>注音可以顯示或隱藏。</span></li>
         <li><strong>沒有廣告。</strong><span>故事看到一半，不會跳出廣告。</span></li>
@@ -236,7 +302,8 @@ section.block.tint { background: var(--paper-2); }
     <div class="wrap split flip">
       <div>
         <h2 id="price-title">價格</h2>
-        <p class="price-text"><strong>第一本《桃太郎》免費。</strong>共 8 本，其餘 7 本只要購買一次（<strong>NT$150</strong>）就全部打開。</p>
+        <p class="price-text"><!--app-name:japan-zh-->日本故事繪本<!--/app-name-->：<strong>第一本《桃太郎》免費。</strong>共 8 本，其餘 7 本只要購買一次（<strong>NT$150</strong>）就全部打開。</p>
+        <p class="price-text"><!--app-name:europe-zh-->歐洲故事繪本（暫定）<!--/app-name-->的價格，上架時會公布。</p>
       </div>
       <div class="phone">
         <img src="/img/zh-hant/unlock-screen.webp" width="750" height="1630" alt="「給大人看」畫面。選的繪本的圖、「用 NT$150 解鎖全部繪本」按鈕，以及「恢復購買」和「使用優惠代碼」按鈕" loading="lazy" decoding="async">
@@ -255,11 +322,19 @@ section.block.tint { background: var(--paper-2); }
         </div>
         <div>
           <dt>爸媽不太會英文或日文，也能用嗎？</dt>
-          <dd>可以。App 會用中文和英文或日文唸給你聽。</dd>
+          <dd>可以。「<!--app-name:japan-zh-->日本故事繪本<!--/app-name-->」會用中文和英文或日文唸給你聽。</dd>
         </div>
         <div>
           <dt>換手機之後怎麼辦？</dt>
-          <dd>用購買時的 Apple 帳號登入 App Store，在書架上點一本標示「未解鎖」的繪本，再按解鎖畫面的「恢復購買」，就能再看已購買的 7 本。錄音和閱讀紀錄只存在原本的裝置裡，不會轉移到新的裝置。</dd>
+          <dd>「<!--app-name:japan-zh-->日本故事繪本<!--/app-name-->」：用購買時的 Apple 帳號登入 App Store，在書架上點一本標示「未解鎖」的繪本，再按解鎖畫面的「恢復購買」，就能再看已購買的 7 本。錄音和閱讀紀錄只存在原本的裝置裡，不會轉移到新的裝置。</dd>
+        </div>
+        <div>
+          <dt>兩個 App 有什麼不同？</dt>
+          <dd>繪本不同。「<!--app-name:japan-zh-->日本故事繪本<!--/app-name-->」是日本故事，「<!--app-name:europe-zh-->歐洲故事繪本（暫定）<!--/app-name-->」是歐洲故事。兩個 App 都是在 App 裡選一本繪本來聽。</dd>
+        </div>
+        <div>
+          <dt>「<!--app-name:europe-zh-->歐洲故事繪本（暫定）<!--/app-name-->」什麼時候可以用？</dt>
+          <dd>還沒有上架。上架後，這個頁面會放上 App Store 的連結。</dd>
         </div>
       </dl>
     </div>

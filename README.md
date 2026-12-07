@@ -1,7 +1,10 @@
 # ehon-site
 
-This Japanese site for the app えいごで むかしばなし えほん is served
-at <https://ehon.kengblog.com/>. The app is on the
+This site is the how-to-use page for two picture-book series, each with a
+Japan app and a Taiwan app: eight Japanese tales (live) and eight European
+tales (not in the App Store yet; names tentative). Each landing page shows
+both series. The Japanese pages are served at <https://ehon.kengblog.com/> and
+describe the live app えいごで むかしばなし えほん, which is on the
 [Japan App Store](https://apps.apple.com/jp/app/id6837913472). Use its
 [privacy policy](https://ehon.kengblog.com/privacy) and
 [support page](https://ehon.kengblog.com/support) URLs for the App Store listing.
@@ -23,16 +26,49 @@ public/
   index.html      landing page
   privacy.html    privacy policy
   support.html    support page
-  zh-hant/{index,privacy,support}.html  日本故事繪本's pages, in Traditional Chinese
+  zh-hant/{index,privacy,support}.html  the Traditional Chinese pages
   img/{shelf,book-page,unlock-screen}.webp  app screenshots in the phone frames
   img/zh-hant/{shelf,book-page,unlock-screen}.webp  日本故事繪本's screenshots
+  img/books/{japan,europe}/*.webp  the 16 book covers, 384×256, both languages
   img/app-icon.webp  decorative header icon
   img/og-image.jpg   shared 1200×630 link preview image
   favicon-32.png     browser favicon
   apple-touch-icon.png  iOS Home Screen bookmark icon
   _headers        response headers for Cloudflare static assets
 wrangler.jsonc    Cloudflare Worker config (static assets + custom domain)
+data/apps.json    app names, App Store links and release status
+scripts/apply-apps.mjs  writes data/apps.json into the landing pages
+scripts/apply-apps.test.mjs  tests for that script
+docs/decisions/   why the site is the way it is (see its README)
 ```
+
+## App names and store links
+
+Each app's name, App Store link and release status are in `data/apps.json`;
+the landing pages carry them between marker comments, `<!--app-name:ID-->`,
+`<!--app-status:ID-->` and `<!--app-store:ID-->`, each closed by
+`<!--/app-name-->`, `<!--/app-status-->` or `<!--/app-store-->`. After editing
+the data, run `node scripts/apply-apps.mjs` (`--check` only reports whether the
+pages are up to date). Both stop, reporting the page and line and writing
+neither page, when a landing page carries a comment the script cannot write that
+names `name`/`status`/`store` after `app` (any case, optionally spaced or
+slashed, so `<!--appname:ID-->`, `<!-- app_name:ID-->` and `<!--APP-NAME:ID-->`
+all count): an opener with no close comment of its own, or one whose body runs
+into the next app comment. A misspelling that loses those letters
+(`<!--ap-name:ID-->`) is not detected. Any other comment is left alone, so
+prose comments must avoid naming one of the three right after `app`.
+
+To release the Europe apps, set `status` to `live`, fill in `url`, and run it:
+the 近日公開 note becomes the badge. Then also update by hand what the script
+does not write: the `<title>`, description and share image (they describe the
+live app); the pricing paragraph and the FAQ answer that say when the Europe
+apps will be available (the まだ公開していません / 還沒有上架 answer and the
+price note, in `public/index.html` and `public/zh-hant/index.html`); and the
+privacy and support pages (see [the decisions](docs/decisions/README.md)).
+
+Covers come from the app project's `series/japan-ehon` and `series/europe-ehon`
+images, exported at 384×256 WebP. `node --test scripts/apply-apps.test.mjs`
+checks the generator against a throwaway copy of the pages.
 
 ## Editing the wording
 
@@ -43,9 +79,10 @@ When editing `public/index.html`, `public/support.html`,
 Japanese app, so the `public/zh-hant/` pages have no `og:image`.
 
 If a change affects text shown in a screenshot, replace the matching
-image in `public/img/` (or `public/img/zh-hant/` for 日本故事繪本) and revise its `alt` text and dimensions in the
-HTML as needed. For example, when the price changes, update the pricing
-paragraph and unlock screenshot's `alt` text in `public/index.html`,
+image in `public/img/` (or `public/img/zh-hant/` for 日本故事繪本) and revise its
+`alt` text and dimensions in the HTML as needed. For example, when the price
+changes, update the pricing paragraph and unlock screenshot's `alt` text in
+`public/index.html`,
 replace `public/img/unlock-screen.webp` and `public/img/og-image.jpg`,
 and update `og:image:alt` on all three pages: `public/index.html`,
 `public/support.html`, and `public/privacy.html`.
@@ -62,16 +99,17 @@ page; each of those pages links to the other in its footer, and the
 Traditional Chinese ones also link back to their landing page.
 
 Each landing page links to its app's listing through Apple's localized
-“Download on the App Store” badge. To replace the artwork, download the
-black badge for the page's language from
+“Download on the App Store” badge, or shows the 近日公開 / 即將推出 note while
+the app is unreleased. The badge file and its `alt` text come from
+`data/apps.json` (`badge`, and `badgeAlt` under `labels`), so change them there
+and re-run the script rather than editing the HTML. To replace the artwork,
+download the black badge for the page's language from
 <https://toolbox.marketingtools.apple.com/app-store/> and do not edit the SVG.
-See [the Japanese page](public/index.html) and
-[the Traditional Chinese page](public/zh-hant/index.html) for the badge paths,
-alt text, and spacing. Keep each page's localized Apple trademark credit
-in its footer.
+Keep each page's localized Apple trademark credit in its footer.
 
-Add a Google Play link, and update the availability note below the
-badge, only once the Android app is listed.
+Add a Google Play link, and update the Android line under the badges, only
+once the Android app is listed. The status line above it is generated from
+`status` in `data/apps.json`.
 
 The header icon, browser favicon, iOS Home Screen icon, and share card
 use the Japanese app's icon (`AppIcon-1024.png` in the app project); the

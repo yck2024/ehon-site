@@ -1,0 +1,18 @@
+# 0003. What the pages may say about an app that is not on the App Store yet
+
+Date: 2026-12-06. Status: accepted.
+
+## Decision
+
+For the Europe apps the pages state only what is settled: the name (marked tentative), eight tales, the countries they come from, the cover art, and 近日公開 / 即將推出 with no store link. For the Japan version they also say it reads in Japanese and English, which is the series' design.
+
+The pages do not state, for any Europe app: a price, which book is free, an icon, a release date, or (Taiwan version) the reading languages. Pricing says the price will be announced at release. Those are the app owner's decisions and still open.
+
+## How-to content
+
+- The how-to steps, the pricing section and the FAQ name the app a detail belongs to. Steps 1 to 3 describe the live Japanese-tales app, and a line under the heading says so (the screenshots and button names, the free book, the purchase model, the reading languages and the 「English だけ」 setting, which exists only in the Japan app: `quickModes.secondOnly` is set for `japan-en` and not for `europe-en` in the app project). The Europe apps get no how-to detail of their own. The 「おとなの へや」 and 「大人的房間」 room names name the app too.
+- The Europe app icon in the app project is a placeholder, so it is not shown.
+
+## Provisional wording
+
+The Traditional Chinese titles of the European books on `/zh-hant/` (龜兔賽跑, 三隻小豬, 北風與太陽, 米達斯王的點金手, 索爾的鎚子, 三隻山羊, 不來梅樂隊, 醜小鴨) were written for this page, because the app project has no Chinese text for that series. Replace them with the app's titles when they exist.

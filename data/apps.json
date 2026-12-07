@@ -1,0 +1,43 @@
+{
+  "_about": "App names, App Store links and release status for the landing pages. Edit here, then run `node scripts/apply-apps.mjs`. See docs/decisions/0002-app-data-block.md.",
+  "apps": {
+    "japan-ja": {
+      "name": "えいごで むかしばなし えほん",
+      "status": "live",
+      "url": "https://apps.apple.com/jp/app/id6837913472",
+      "badge": "/img/app-store-badge-ja.svg"
+    },
+    "europe-ja": {
+      "name": "せかいの むかしばなし（仮）",
+      "status": "soon",
+      "url": null,
+      "badge": "/img/app-store-badge-ja.svg"
+    },
+    "japan-zh": {
+      "name": "日本故事繪本",
+      "status": "live",
+      "url": "https://apps.apple.com/tw/app/id6839874512",
+      "badge": "/img/zh-hant/app-store-badge-zh-tw.svg"
+    },
+    "europe-zh": {
+      "name": "歐洲故事繪本（暫定）",
+      "status": "soon",
+      "url": null,
+      "badge": "/img/zh-hant/app-store-badge-zh-tw.svg"
+    }
+  },
+  "labels": {
+    "ja": {
+      "badgeAlt": "App Storeからダウンロード",
+      "live": "App Storeで配信中",
+      "soon": "近日公開",
+      "soonNote": "公開したら、このページに App Store のリンクをのせます。"
+    },
+    "zh": {
+      "badgeAlt": "在 App Store 下載",
+      "live": "已在台灣 App Store 上架",
+      "soon": "即將推出",
+      "soonNote": "上架後，這裡會放上 App Store 的連結。"
+    }
+  }
+}
