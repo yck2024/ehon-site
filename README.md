@@ -2,7 +2,7 @@
 
 This site is the how-to-use page for two picture-book series, each with a
 Japan app and a Taiwan app: eight Japanese tales (live) and eight European
-tales (not in the App Store yet; names tentative). Each landing page shows
+tales (now on the App Store as えいごで せかいの むかしばなし in Japan and 歐洲故事繪本 in Taiwan). Each landing page shows
 both series. The Japanese pages are served at <https://ehon.kengblog.com/> and
 describe the live app えいごで むかしばなし えほん, which is on the
 [Japan App Store](https://apps.apple.com/jp/app/id6837913472). Use its
