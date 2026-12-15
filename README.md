@@ -2,9 +2,10 @@
 
 This site is the how-to-use page for two picture-book series, each with a
 Japan app and a Taiwan app: eight Japanese tales (live) and eight European
-tales (now on the App Store as えいごで せかいの むかしばなし in Japan and 歐洲故事繪本 in Taiwan). Each landing page shows
-both series. The Japanese pages are served at <https://ehon.kengblog.com/> and
-describe the live app えいごで むかしばなし えほん, which is on the
+tales (now on the App Store as えいごで せかいの むかしばなし in Japan and
+歐洲故事繪本 in Taiwan). Each landing page shows both series. The Japanese
+pages are served at <https://ehon.kengblog.com/> and describe the live app
+えいごで むかしばなし えほん, which is on the
 [Japan App Store](https://apps.apple.com/jp/app/id6837913472). Use its
 [privacy policy](https://ehon.kengblog.com/privacy) and
 [support page](https://ehon.kengblog.com/support) URLs for the App Store listing.
@@ -58,13 +59,12 @@ into the next app comment. A misspelling that loses those letters
 (`<!--ap-name:ID-->`) is not detected. Any other comment is left alone, so
 prose comments must avoid naming one of the three right after `app`.
 
-To release the Europe apps, set `status` to `live`, fill in `url`, and run it:
-the 近日公開 note becomes the badge. Then also update by hand what the script
-does not write: the `<title>`, description and share image (they describe the
-live app); the pricing paragraph and the FAQ answer that say when the Europe
-apps will be available (the まだ公開していません / 還沒有上架 answer and the
-price note, in `public/index.html` and `public/zh-hant/index.html`); and the
-privacy and support pages (see [the decisions](docs/decisions/README.md)).
+Both Europe apps are live (2026-12-16), so their cards show the badge. To
+release a future app, set `status` to `live`, fill in `url`, and run it: the
+近日公開 note becomes the badge. Then also update by hand what the script does
+not write: the `<title>`, description and share image; any pricing or FAQ text
+that says the app is not released yet; and the privacy and support pages (see
+[the decisions](docs/decisions/README.md)).
 
 Covers come from the app project's `series/japan-ehon` and `series/europe-ehon`
 images, exported at 384×256 WebP. `node --test scripts/apply-apps.test.mjs`
@@ -99,8 +99,8 @@ page; each of those pages links to the other in its footer, and the
 Traditional Chinese ones also link back to their landing page.
 
 Each landing page links to its app's listing through Apple's localized
-“Download on the App Store” badge, or shows the 近日公開 / 即將推出 note while
-the app is unreleased. The badge file and its `alt` text come from
+“Download on the App Store” badge (or, for an unreleased app, the
+近日公開 / 即將推出 note). The badge file and its `alt` text come from
 `data/apps.json` (`badge`, and `badgeAlt` under `labels`), so change them there
 and re-run the script rather than editing the HTML. To replace the artwork,
 download the black badge for the page's language from

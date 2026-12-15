@@ -4,7 +4,7 @@ Date: 2026-12-06. Status: accepted.
 
 ## Context
 
-The Europe app names are tentative (せかいの むかしばなし（仮）, 歐洲故事繪本（暫定）) and the store links do not exist yet. They appear many times on each landing page. The site is plain static HTML with no build step and no JavaScript, and that should not change.
+The Europe app names are tentative (せかいの むかしばなし（仮）, 歐洲故事繪本（暫定）) and the store links do not exist yet. *(Update 2026-12-16: both Europe apps are live; `data/apps.json` now holds their official names and store URLs.)* They appear many times on each landing page. The site is plain static HTML with no build step and no JavaScript, and that should not change.
 
 ## Decision
 
