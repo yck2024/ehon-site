@@ -1,6 +1,6 @@
 # 0003. What the pages may say about an app that is not on the App Store yet
 
-Date: 2026-12-06. Status: accepted.
+Date: 2026-12-06. Status: accepted; the Europe apps went live on 2026-12-16, so it applies to the next unreleased app (see Provisional wording).
 
 ## Decision
 
