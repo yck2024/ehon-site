@@ -8,9 +8,9 @@
       "badge": "/img/app-store-badge-ja.svg"
     },
     "europe-ja": {
-      "name": "せかいの むかしばなし（仮）",
-      "status": "soon",
-      "url": null,
+      "name": "えいごで せかいの むかしばなし",
+      "status": "live",
+      "url": "https://apps.apple.com/jp/app/id6843679746",
       "badge": "/img/app-store-badge-ja.svg"
     },
     "japan-zh": {
@@ -20,9 +20,9 @@
       "badge": "/img/zh-hant/app-store-badge-zh-tw.svg"
     },
     "europe-zh": {
-      "name": "歐洲故事繪本（暫定）",
-      "status": "soon",
-      "url": null,
+      "name": "歐洲故事繪本",
+      "status": "live",
+      "url": "https://apps.apple.com/tw/app/id6843680116",
       "badge": "/img/zh-hant/app-store-badge-zh-tw.svg"
     }
   },

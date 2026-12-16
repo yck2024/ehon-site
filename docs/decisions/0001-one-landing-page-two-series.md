@@ -4,7 +4,7 @@ Date: 2026-12-06. Status: accepted.
 
 ## Context
 
-The site was the how-to-use page for one app per country: えいごで むかしばなし えほん (Japan) and 日本故事繪本 (Taiwan), each with the same eight Japanese tales. A second series of eight European tales is getting the same two apps (a Japan version and a Taiwan version). It is not in the App Store yet, and its names are tentative.
+The site was the how-to-use page for one app per country: えいごで むかしばなし えほん (Japan) and 日本故事繪本 (Taiwan), each with the same eight Japanese tales. A second series of eight European tales is getting the same two apps (a Japan version and a Taiwan version). It is not in the App Store yet, and its names are tentative. *(Update 2026-12-16: both Europe apps are live with their official names, so the cards show the App Store badge instead of the 近日公開 / 即將推出 note.)*
 
 ## Decision
 
